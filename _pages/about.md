@@ -23,6 +23,8 @@ Academic Background
 Research Experience
 ======
 
+* **Ph.D. Candidate**, HKUST NLP Group, Hong Kong University of Science and Technology, 2024 – Present
+  * Supervisor: Professor Junxian He
 * **Research Intern**, MINIMAX, February 2025 – Present
 * **Research Intern**, Tencent WXG, June 2024 – September 2024
   * Advisor: Zifei Shan
