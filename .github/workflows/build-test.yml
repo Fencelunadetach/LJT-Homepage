@@ -19,3 +19,17 @@ jobs:
         run: bundle exec jekyll build --baseurl "/LJT-Homepage"
         env:
           JEKYLL_ENV: production
+      - name: Verify rendered site
+        run: |
+          echo "--- Generated index pages ---"
+          find _site -maxdepth 2 -name "index.html" | sort
+          echo "--- Home page checks ---"
+          for s in "Junteng Liu" "SynLogic" "On the Perception Bottleneck of VLMs for Chart Understanding" "On the Universal Truthfulness Hyperplane Inside LLMs" "In-Context Sharpness as Alerts" "C-Eval" "Composing Parameter-Efficient Modules with Arithmetic Operations" "Zhiyuan Honor Scholarship" "MINIMAX" "Tencent WXG" "Shanghai AI Lab" "jliugi@connect.ust.hk" "Vicent0205" "Skills" "Contact Information"; do
+            if grep -qF "$s" _site/index.html; then echo "OK: $s"; else echo "MISSING: $s"; fi
+          done
+          echo "--- Publications page checks ---"
+          for s in "SynLogic" "On the Perception Bottleneck of VLMs for Chart Understanding" "On the Universal Truthfulness Hyperplane Inside LLMs" "In-Context Sharpness as Alerts" "C-Eval" "Composing Parameter-Efficient Modules with Arithmetic Operations"; do
+            if grep -qF "$s" _site/publications/index.html; then echo "OK: $s"; else echo "MISSING: $s"; fi
+          done
+          echo "--- Files generated ---"
+          ls _site
